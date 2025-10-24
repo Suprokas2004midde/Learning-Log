@@ -1,0 +1,33 @@
+.done-container {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    color: #fff;
+    text-align: center; /* Center-aligns the button */
+}
+
+.done-container h2 {
+    color: #61dafbaa;
+}
+
+.data-entry {
+    background-color: #444;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+.data-entry p {
+    margin: 5px 0;
+}
+
+/* Add this new rule for the button */
+.done-container button {
+    margin-top: 20px;
+    width: auto;
+}
