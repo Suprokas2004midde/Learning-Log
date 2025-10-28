@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import { baseUrl } from "../baseurl";
+import { useNavigate } from "react-router";
 
 
 
@@ -11,11 +12,20 @@ export function AppContextProvider({children}){
     const[posts,setposts] = useState([]);
     const[page, setpage] = useState(1);
     const[totalpages, settotalpages] = useState(null);
+    const navigation = useNavigate();
 
-    async function fetchblogdata(page=1){
+    async function fetchblogdata(page=1, tag=null, category){
         setloading(true);
-        const url = `${baseUrl}?page=${page}`;
-        
+        let url = `${baseUrl}?page=${page}`;
+        if(tag){
+            url += `&tag=${tag}`;
+        }
+        if(category){
+            url += `&category=${category}`;
+        }
+
+
+
         try{
             const response = await fetch(url);
             const data = await response.json();
@@ -34,8 +44,8 @@ export function AppContextProvider({children}){
     }
 
     function handelpagechange(page){
-        setpage(page);
-        fetchblogdata(page);
+        navigation({search: `?page=${page}`}) //This line just changes the search URL, it is not calling the API directly
+        setpage(page); //The Call is HAppening in the App.jsx(UseEffect) file  
     }
 
     // fetchblogdata();

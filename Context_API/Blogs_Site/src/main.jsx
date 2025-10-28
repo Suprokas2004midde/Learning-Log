@@ -4,12 +4,15 @@ import './index.css'
 import App from './App.jsx'
 import { ToastContainer } from 'react-toastify'
 import {AppContextProvider} from '../src/context/AppContext.jsx'
+import { BrowserRouter } from 'react-router';
 
 createRoot(document.getElementById("root")).render(
   <div>
-    <AppContextProvider>
-      <App />
-      <ToastContainer />
-    </AppContextProvider>
+    <BrowserRouter>
+      <AppContextProvider>
+        <App />
+        <ToastContainer />
+      </AppContextProvider>
+    </BrowserRouter>
   </div>
 );

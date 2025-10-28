@@ -12,7 +12,7 @@ const Home = () => {
     // navigate(`/support?text=${value}`);
 
     //This is the path parameter format...
-    navigate(`/support/${value}`);
+    navigate(`/support/:value`);
   }
 
   function changeHandler(event){
